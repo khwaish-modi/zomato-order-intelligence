@@ -45,3 +45,24 @@ This project focuses on building a data-driven system to analyze Zomato orders, 
 ---
 
 # Project Structure
+zomato-order-intelligence/
+│
+├── app/              # FastAPI application and API endpoints
+├── src/              # Feature engineering and ML utilities
+├── models/           # Saved ML pipelines
+├── mlops/            # Monitoring, drift detection and release gates
+├── tests/            # API verification tests
+├── data/             # Dataset files
+├── docs/             # Model cards and decision records
+├── reports/          # Project reports
+├── scripts/          # Utility scripts
+├── guardrails/       # Responsible AI guardrails
+├── prompts/          # Support assistant prompts
+├── Dockerfile        # Container deployment setup
+├── requirements.txt  # Python dependencies
+└── README.md         # Project documentation
+
+## Future Improvements
+
+- Real-time monitoring dashboard
+- Automated model retraining pipeline
