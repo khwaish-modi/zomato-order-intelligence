@@ -96,6 +96,54 @@ orders = orders[
 
 print("Cleaned rows:", len(orders))
 
+# No duplicate rows
+assert orders.duplicated().sum() == 0
+
+
+# Exactly five cities
+assert set(orders["city"].unique()) == {
+    "Bengaluru",
+    "Mumbai",
+    "Delhi",
+    "Hyderabad",
+    "Pune"
+}
+
+
+# Items should be at least 1
+assert (orders["items"] >= 1).all()
+
+
+# Distance should be positive wherever present
+assert (orders["distance_km"].dropna() > 0).all()
+
+
+# All timestamps should be parsed
+assert orders["order_ts"].notna().all()
+
+
+# Timestamp range check
+start_date = pd.Timestamp("2026-01-01 00:00")
+end_date = pd.Timestamp("2026-04-30 23:59")
+
+assert (
+    (orders["order_ts"] >= start_date) &
+    (orders["order_ts"] <= end_date)
+).all()
+
+
+# Order value should be numeric
+assert pd.api.types.is_numeric_dtype(
+    orders["order_value_inr"]
+)
+
+
+# Cleaned row count
+assert len(orders) == 11960
+
+
+print("All cleaning assertions passed!")
+print("Cleaned row count:", len(orders))
 
 # -------------------------------
 # Train Test Split
