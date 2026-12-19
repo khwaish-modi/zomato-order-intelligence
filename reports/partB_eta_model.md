@@ -92,3 +92,57 @@ After preprocessing:
 - Computed matrix rank: 32
 
 The design matrix has full column rank.
+
+## Linear Regression and KNN Models
+
+### Linear Regression
+
+A Linear Regression model was trained using the ETA preprocessing pipeline.
+
+Test RMSE:
+
+**5.1913 minutes**
+
+Compared with the baseline RMSE of 14.7496 minutes, the linear model reduces RMSE by approximately 64.8%.
+
+### KNN Regression
+
+A KNN Regressor was evaluated using 5-fold cross-validation.
+
+| k | Mean CV RMSE |
+|---|---|
+|3|7.6580|
+|5|7.2337|
+|7|7.0873|
+|9|6.9921|
+|11|6.9355|
+|13|6.9199|
+|15|6.9082|
+|17|6.9065|
+|19|6.9082|
+|21|6.9209|
+|23|6.9269|
+|25|6.9419|
+|27|6.9555|
+|29|6.9704|
+|31|6.9898|
+
+The best value was:
+
+**k = 17**
+
+with a cross-validation RMSE of:
+
+**6.9065 minutes**
+
+### Linear Regression Coefficients
+
+The three largest coefficients by absolute value were:
+
+| Feature | Coefficient | Interpretation |
+|---|---:|---|
+|weather_heavy_rain|14.03|Heavy rain increases predicted delivery time compared with the baseline weather category|
+|distance_km|11.10|Greater delivery distance increases ETA|
+|hour_cos|7.30|Time-of-day patterns affect delivery duration|
+
+One-hot encoded coefficients represent differences from the baseline category.
