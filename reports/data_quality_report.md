@@ -1,58 +1,6 @@
-# Data Quality Report
-
-## Dataset
-Orders Dataset
-
-## Initial Data
-
-- Raw dataset rows: 12,400
-- Columns: 16
-
-## Issues Found
-
-### Missing Values
-Handled missing values in:
-- distance_km
-- prep_time_min
-- rider_load
-- weather
-
-### Duplicate Records
-
-- Duplicate order rows found: 400
-- Duplicate rows removed: 400
-
-### Invalid Values
-
-Fixed:
-- Negative distance values
-- Zero item orders
-
-### City Standardization
-
-Before cleaning:
-- Multiple formats of city names:
-  - Pune
-  - PUNE
-  - pune
-  - Pune with spaces
-
-After cleaning:
-
-Standardized cities:
-- Pune
-- Mumbai
-- Bengaluru
-- Hyderabad
-- Delhi
-
-## Final Dataset
-
-- Final rows: 12,000
-- Missing values: 0
-- Duplicate rows: 0
-- Invalid values: 0
-
-## Status
-
-Data preparation completed successfully and dataset is ready for machine learning models.
+| Dimension    | Defect Found                                               | Affected Rows              | Cleaning Step          |
+|:-------------|:-----------------------------------------------------------|:---------------------------|:-----------------------|
+| Accuracy     | Zero item orders and negative distance values              | 40                         | Cleaning step 4        |
+| Completeness | Missing values and NA text in weather                      | 240                        | Cleaning step 2        |
+| Consistency  | Different city spellings, date formats and INR text values | Multiple formatting issues | Cleaning step 2 and 3  |
+| Timeliness   | No timestamps outside required range                       | 0                          | No correction required |
