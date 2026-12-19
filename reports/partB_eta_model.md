@@ -146,3 +146,31 @@ The three largest coefficients by absolute value were:
 |hour_cos|7.30|Time-of-day patterns affect delivery duration|
 
 One-hot encoded coefficients represent differences from the baseline category.
+
+## Regularisation Models
+
+Ridge, Lasso and ElasticNet models were evaluated using 5-fold cross-validation.
+
+| Model | Best Parameters | CV RMSE |
+|---|---|---|
+| Ridge | Selected using alpha grid | 5.0511 |
+| Lasso | alpha = 0.005179 | 5.0499 |
+| ElasticNet | alpha = 0.0007197, l1_ratio = 0.8 | 5.0509 |
+
+The alpha values were selected using a logarithmic search grid.
+
+### Lasso Feature Selection
+
+Lasso reduced some coefficients exactly to zero.
+
+Number of zero coefficients:
+
+**3**
+
+| Feature | Interpretation |
+|---|---|
+| cat__city_Mumbai | No additional contribution compared with baseline city |
+| cat__price_tier_3 | No additional contribution compared with baseline price tier |
+| cat__distance_band_medium | No additional contribution compared with baseline distance category |
+
+Lasso can perform feature selection because the L1 penalty can force coefficients to exactly zero. Ridge uses L2 regularisation and shrinks coefficients without removing features completely.
