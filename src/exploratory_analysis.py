@@ -27,6 +27,30 @@ for col in features:
     print("Before log:", before)
     print("After log:", after)
 
+# Save skewness report as markdown
+
+skewness_table = pd.DataFrame({
+    "Feature": [
+        "delivery_time_min",
+        "order_value_inr"
+    ],
+    "Before Log Transform": [
+        train["delivery_time_min"].skew(),
+        train["order_value_inr"].skew()
+    ],
+    "After Log Transform": [
+        np.log1p(train["delivery_time_min"]).skew(),
+        np.log1p(train["order_value_inr"]).skew()
+    ]
+})
+
+
+with open("reports/exploratory_analysis.md", "w") as f:
+    f.write("# Exploratory Analysis Report\n\n")
+    f.write("## Skewness Analysis\n\n")
+    f.write(
+        skewness_table.to_markdown(index=False)
+    )
 
 # -----------------------------
 # 2. Correlation Analysis
