@@ -240,9 +240,9 @@ Residuals are calculated as:
 
 | Metric | Value |
 |---|---:|
-| Residual Mean | [ADD VALUE FROM SCRIPT] |
-| Residual Standard Deviation | [ADD VALUE FROM SCRIPT] |
-| Test RMSE | [ADD VALUE FROM SCRIPT] |
+| Residual Mean |  0.005826134928360803 |
+| Residual Standard Deviation | 5.565098143470115 |
+| Test RMSE | 5.563937799186659 |
 
 A residual mean close to zero indicates that the model does not have significant systematic overestimation or underestimation bias.
 
