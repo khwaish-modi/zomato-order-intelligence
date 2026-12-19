@@ -46,6 +46,23 @@ Target RMSE:
 14.7496 × 0.70 = 10.3247 minutes
 
 Therefore, the final ETA model should achieve a test RMSE below approximately 10.32 minutes.
+### Final Model Performance
+
+The selected final model was a Random Forest Regressor.
+
+Final Test RMSE:
+
+**5.5639 minutes**
+
+Compared with the baseline RMSE of 14.7496 minutes:
+
+RMSE reduction:
+
+((14.7496 - 5.5639) / 14.7496) × 100
+
+= approximately **62.3%**
+
+The final model successfully exceeds the required 30% RMSE reduction target.
 
 ## Feature Engineering and Leakage Register
 
@@ -92,6 +109,8 @@ After preprocessing:
 - Computed matrix rank: 32
 
 The design matrix has full column rank.
+
+For linear-family models, one-hot encoding was performed using `OneHotEncoder(drop="first", handle_unknown="ignore")` to avoid dummy variable multicollinearity. Unknown categories are ignored during transformation.
 
 ## Linear Regression and KNN Models
 
@@ -298,3 +317,29 @@ The model is less reliable for long-distance deliveries and orders where distanc
 1. The model depends on historical order patterns and may not fully capture sudden changes such as traffic disruptions, weather changes or unusual demand spikes.
 
 2. The model performs worse for long-distance and missing-distance orders, where delivery conditions are more variable and harder to predict.
+
+---
+
+---
+
+# ETA Pipeline Artefact
+
+The final ETA model pipeline was saved as:
+
+`models/eta_pipeline.joblib`
+
+The saved pipeline size is:
+
+**4.55 MB**
+
+The file size is below the required 25 MB limit.
+
+SHA-256 hash:
+
+`2970b17ee5a167c2e9168d5856da7209305b578b98c0a632fc2a1b7a908bee5f`
+
+The pipeline can be loaded and used directly to predict delivery time for new orders.
+
+The saved pipeline contains the complete feature engineering and preprocessing workflow, ensuring that the same transformation process is applied during inference.
+
+Model files should never be loaded from untrusted sources because serialized objects may execute malicious code.
