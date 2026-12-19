@@ -70,6 +70,14 @@ orders.loc[
     "items"
 ] = 1
 
+# Convert order value to numeric
+
+orders["order_value_inr"] = (
+    orders["order_value_inr"]
+    .str.replace("INR ", "", regex=False)
+    .str.replace(",", "", regex=False)
+    .astype(float)
+)
 
 # Save cleaned data
 

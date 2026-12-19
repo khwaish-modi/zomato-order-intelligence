@@ -221,3 +221,27 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Large trained models
+models/*.pkl
+
+# Large generated datasets
+data/orders.csv
+data/orders_cleaned.csv
+data/train_merged.csv
+data/train.csv
+data/test.csv
+data/train_imputed.csv
+data/test_imputed.csv
+
+# Trained models
+models/*.pkl
+
+# Generated large datasets
+data/orders.csv
+data/orders_cleaned.csv
+data/train.csv
+data/test.csv
+data/train_imputed.csv
+data/test_imputed.csv
+data/train_merged.csv
