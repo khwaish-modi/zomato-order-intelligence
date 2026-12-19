@@ -1,111 +1,82 @@
-# Part B – Stage 3: Neural Network Challenger
+# Stage 3 – Neural Network Challenger
 
-## Task 17 – Neural Network Architecture
+## Task 17 – Model Architecture
 
-A Multi-Layer Perceptron (MLP) was implemented in PyTorch by subclassing `nn.Module`.
+Neural Network:
 
-Architecture:
-
-Input (9051 features)
-→ Linear(9051, 64)
-→ BatchNorm1d(64)
+Input → Linear(9051 → 64)
+→ BatchNorm
 → ReLU
-→ Linear(64, 32)
-→ BatchNorm1d(32)
+→ Linear(64 → 32)
+→ BatchNorm
 → ReLU
-→ Linear(32, 1)
+→ Linear(32 → 1)
 
-The output layer does not use Batch Normalisation or ReLU.
-
-All linear layers were initialized using He (Kaiming) initialization and all biases were initialized to zero.
+Weights were initialized using He (Kaiming) initialization.
 
 ### Parameter Count
 
-Formula calculation
+Formula count:
 
-Linear layers
-
-- (9051 × 64 + 64) = 579,328
-- (64 × 32 + 32) = 2,080
-- (32 × 1 + 1) = 33
-
-Total Linear Parameters = 581,441
-
-Batch Normalisation
-
-- BatchNorm(64) = 64 γ + 64 β = 128
-- BatchNorm(32) = 32 γ + 32 β = 64
-
-Total BatchNorm Parameters = 192
-
-Total Parameters (Formula)
-
-581,441 + 192 = **581,633**
-
-PyTorch count
-
-```
 581633
-```
+
+PyTorch count:
+
+581633
 
 Assertion passed.
 
----
-
-## Task 18 – Loss Function and Optimizer
-
-The model uses:
-
-- BCEWithLogitsLoss
-- Positive class weighting using `pos_weight`
-- Adam optimizer
-- Initial learning rate = 0.001
 
 ---
 
-## Task 19 – Training Procedure
+## Task 18 – Loss Function
 
-The Stage 2 preprocessing pipeline was reused and converted to dense arrays before training.
+Loss:
+BCEWithLogitsLoss
 
-Training configuration:
+Positive class weight:
+Computed from the training data.
 
-- Validation split = 20%
-- Stratified split
-- Random seed = 42
-- Batch size = 256
-- DataLoader with shuffle enabled
+Optimizer:
+Adam
 
-Each training batch followed the required five steps:
+
+---
+
+## Task 19 – Training
+
+Validation split:
+
+20% (stratified, random_state=42)
+
+Batch size:
+
+256
+
+Training loop per batch:
 
 1. Zero gradients
 2. Forward pass
 3. Compute loss
-4. Backward pass
+4. Backpropagation
 5. Optimizer step
 
-Validation evaluation was performed with gradient tracking disabled using:
+Validation evaluation was performed with gradient tracking disabled using torch.no_grad().
 
-```python
-with torch.no_grad():
-```
 
 ---
 
-## Task 20 – Learning Rate Scheduler and Early Stopping
+## Task 20 – Scheduler and Early Stopping
 
-A ReduceLROnPlateau scheduler monitored validation PR-AUC.
+Learning-rate scheduler:
 
-Configuration:
+ReduceLROnPlateau
 
-- patience = 3
-- factor = 0.5
+Early stopping:
 
-Early stopping monitored validation PR-AUC with:
+Patience = 8
 
-- patience = 8
-- maximum epochs = 60
-
-Training stopped after Epoch 10.
+Maximum epochs = 60
 
 ### Training History
 
@@ -124,51 +95,32 @@ Training stopped after Epoch 10.
 
 Early stopping triggered after Epoch 10.
 
-The best model weights were saved as:
+The best model weights were saved to:
 
-```
 models/cancel_mlp.pt
-```
 
 The saved weights were reloaded into a freshly constructed model.
 
-Maximum logit difference after reload:
+Reload assertion:
 
-```
-0.0
-```
+Maximum logit difference = 0.0
 
 Checkpoint reload assertion passed.
+
 
 ---
 
 ## Task 21 – Comparison with Stage 2 Model
 
-The neural network was evaluated using the same Stage 2 threshold rule.
+Stage 2 threshold:
 
-| Model | PR-AUC | Precision | Recall | Cost (INR/1000 orders) |
+0.12
+
+| Model | PR-AUC | Precision | Recall | Cost (INR / 1000 orders) |
 |------|------:|------:|------:|------:|
-|Stage 2 Logistic Regression|0.3410|0.2582|0.5541|5079.43|
-|Neural Network|0.2717|0.0683|1.0000|13432.27|
+| Stage 2 Logistic Regression | 0.3410 | 0.2582 | 0.5541 | 5079.43 |
+| Neural Network | 0.2717 | 0.0683 | 1.0000 | 13432.27 |
 
-### Confusion Matrix
+### Recommendation
 
-#### Stage 2 Logistic Regression
-
-```
-[[1985 250]
- [70 87]]
-```
-
-#### Neural Network
-
-```
-[[93 2142]
- [0 157]]
-```
-
----
-
-## Recommendation
-
-Although the neural network achieved perfect recall, it generated a very large number of false positives, resulting in substantially lower precision and a much higher operational cost. The Stage 2 Logistic Regression model achieved a higher PR-AUC (0.3410 vs 0.2717), much better precision, and reduced the business cost from INR 13,432 to INR 5,079 per 1,000 orders. In addition, Logistic Regression is easier to interpret, simpler to deploy, and already has threshold tuning and SHAP-based analysis available from Stage 2. Therefore, the Logistic Regression model is recommended for production deployment.
+The Stage 2 Logistic Regression model should be deployed. It achieves a higher precision-recall AUC (0.3410 vs 0.2717), substantially higher precision, and a much lower operating cost (INR 5079.43 vs INR 13432.27 per 1000 orders). Although the neural network detects all cancelled orders, it produces a very large number of false positives, making it expensive to operate. Logistic regression is also simpler to interpret, easier to maintain, and already supports business threshold tuning, making it the preferred production model.
