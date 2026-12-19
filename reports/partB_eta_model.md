@@ -225,3 +225,76 @@ An XGBoost model was trained using the same ETA validation split with early stop
 | Best iteration | 135 |
 
 Early stopping selected the optimal number of boosting iterations based only on the validation set.
+
+---
+
+# Residual and Segment Analysis
+
+The final ETA model was evaluated on the test set to understand prediction errors across different segments.
+
+Residuals are calculated as:
+
+**Residual = Actual delivery time - Predicted delivery time**
+
+## Overall Residual Statistics
+
+| Metric | Value |
+|---|---:|
+| Residual Mean | [ADD VALUE FROM SCRIPT] |
+| Residual Standard Deviation | [ADD VALUE FROM SCRIPT] |
+| Test RMSE | [ADD VALUE FROM SCRIPT] |
+
+A residual mean close to zero indicates that the model does not have significant systematic overestimation or underestimation bias.
+
+---
+
+## RMSE by City
+
+| City | RMSE |
+|---|---:|
+| Bengaluru | 5.473 |
+| Delhi | 5.093 |
+| Hyderabad | 5.669 |
+| Mumbai | 5.375 |
+| Pune | 6.169 |
+
+The model performs consistently across cities, with the lowest error observed in Delhi and the highest error observed in Pune. This suggests that some city-specific operational factors may influence delivery time variations.
+
+---
+
+## RMSE by Distance Segment
+
+Distance bands used:
+
+- Short: distance < 3 km
+- Medium: 3 km ≤ distance < 8 km
+- Long: distance ≥ 8 km
+
+Orders with missing distance values were excluded from distance bands and reported separately.
+
+| Distance Band | RMSE | Residual Std | Number of Orders |
+|---|---:|---:|---:|
+| Short | 4.396 | 4.399 | 943 |
+| Medium | 4.869 | 4.863 | 1137 |
+| Long | 7.403 | 7.306 | 221 |
+| Distance Missing | 13.568 | 13.620 | 91 |
+
+The error increases as delivery distance increases. Long-distance deliveries show higher uncertainty because travel time is more affected by traffic, route variation and external conditions.
+
+Orders with missing distance information have the highest prediction error, showing that distance is an important feature for ETA estimation.
+
+---
+
+## Business Interpretation
+
+The ETA model provides delivery predictions with an average error of approximately **5 minutes**, meaning a typical customer estimate may differ from the actual delivery time by around this amount.
+
+The model is less reliable for long-distance deliveries and orders where distance information is unavailable. Additional real-time features such as traffic conditions, live rider location and restaurant workload could further improve prediction accuracy.
+
+---
+
+## Model Limitations
+
+1. The model depends on historical order patterns and may not fully capture sudden changes such as traffic disruptions, weather changes or unusual demand spikes.
+
+2. The model performs worse for long-distance and missing-distance orders, where delivery conditions are more variable and harder to predict.
