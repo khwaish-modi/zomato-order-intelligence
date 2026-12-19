@@ -174,3 +174,54 @@ Number of zero coefficients:
 | cat__distance_band_medium | No additional contribution compared with baseline distance category |
 
 Lasso can perform feature selection because the L1 penalty can force coefficients to exactly zero. Ridge uses L2 regularisation and shrinks coefficients without removing features completely.
+
+## Tree Ensemble Models
+
+### Random Forest Regressor
+
+A Random Forest model was trained using the ETA validation split:
+
+- Training/validation split: 80/20
+- Random state: 42
+- Out-of-bag scoring enabled
+
+| Metric | Score |
+|---|---:|
+| OOB R² | 0.8590 |
+| Validation R² | 0.8574 |
+| Test R² | 0.8545 |
+
+### Random Forest Feature Importance
+
+#### Impurity-based Importance
+
+| Feature | Importance |
+|---|---:|
+| distance_km | 0.6826 |
+| prep_time_min | 0.1520 |
+| distance_rain_interaction | 0.0709 |
+| rider_load | 0.0256 |
+| weather_heavy_rain | 0.0146 |
+
+#### Permutation Importance
+
+| Feature | Importance |
+|---|---:|
+| distance_km | 1.1419 |
+| prep_time_min | 0.2323 |
+| weather | 0.1505 |
+| rider_load | 0.0403 |
+| order_ts | 0.0311 |
+
+Impurity and permutation importance may differ because impurity importance measures how frequently features are used for splitting, while permutation importance measures the impact on prediction performance when feature information is shuffled.
+
+### XGBoost Regressor
+
+An XGBoost model was trained using the same ETA validation split with early stopping.
+
+| Metric | Value |
+|---|---:|
+| Test RMSE | 5.0684 |
+| Best iteration | 135 |
+
+Early stopping selected the optimal number of boosting iterations based only on the validation set.
