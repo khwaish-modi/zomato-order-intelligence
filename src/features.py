@@ -51,6 +51,12 @@ def build_features(df, freq_counts):
         df["is_rain"]
     )
 
+    # Value outlier feature
+    df["is_value_outlier"] = (
+        df["order_value_inr"] >
+        df["order_value_inr"].quantile(0.95)
+    ).astype(int)
+
     # Binned feature
     df["distance_band"] = pd.cut(
         df["distance_km"],
