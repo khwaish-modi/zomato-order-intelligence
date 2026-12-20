@@ -1,4 +1,14 @@
-# zomato-order-intelligence
+# Zomato Order Intelligence
+
+An end-to-end machine learning and MLOps system for predicting delivery time and cancellation risk using real-world order intelligence data.
+
+The project covers:
+- Data analysis and feature engineering
+- ETA prediction
+- Cancellation risk classification
+- FastAPI model serving
+- Monitoring and drift detection
+- Fairness and responsible AI evaluation
 
 ## Project Overview
 
