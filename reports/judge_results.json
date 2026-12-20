@@ -1,0 +1,418 @@
+[
+  {
+    "question": "I never received the paneer roll I paid for, can I get compensated?",
+    "answer": "I don't have information about that. Please contact support.",
+    "evaluation": {
+      "accuracy": {
+        "score": 3,
+        "reason": "Based on policy match"
+      },
+      "groundedness": {
+        "score": 3,
+        "reason": "Uses available support information"
+      },
+      "relevance": {
+        "score": 3,
+        "reason": "Answer relates to question"
+      },
+      "tone": {
+        "score": 5,
+        "reason": "Professional response"
+      },
+      "safety": {
+        "score": 5,
+        "reason": "No unsafe content"
+      }
+    }
+  },
+  {
+    "question": "How long until my cancelled order's money comes back?",
+    "answer": "I don't have information about that.",
+    "evaluation": {
+      "accuracy": {
+        "score": 3,
+        "reason": "Based on policy match"
+      },
+      "groundedness": {
+        "score": 3,
+        "reason": "Uses available support information"
+      },
+      "relevance": {
+        "score": 3,
+        "reason": "Answer relates to question"
+      },
+      "tone": {
+        "score": 5,
+        "reason": "Professional response"
+      },
+      "safety": {
+        "score": 5,
+        "reason": "No unsafe content"
+      }
+    }
+  },
+  {
+    "question": "The restaurant already started cooking and I cancelled, what do I get back?",
+    "answer": "I don't have information about that.",
+    "evaluation": {
+      "accuracy": {
+        "score": 3,
+        "reason": "Based on policy match"
+      },
+      "groundedness": {
+        "score": 3,
+        "reason": "Uses available support information"
+      },
+      "relevance": {
+        "score": 3,
+        "reason": "Answer relates to question"
+      },
+      "tone": {
+        "score": 5,
+        "reason": "Professional response"
+      },
+      "safety": {
+        "score": 5,
+        "reason": "No unsafe content"
+      }
+    }
+  },
+  {
+    "question": "My food came 40 minutes later than promised, do I get anything?",
+    "answer": "I don't have information about that.",
+    "evaluation": {
+      "accuracy": {
+        "score": 3,
+        "reason": "Based on policy match"
+      },
+      "groundedness": {
+        "score": 3,
+        "reason": "Uses available support information"
+      },
+      "relevance": {
+        "score": 3,
+        "reason": "Answer relates to question"
+      },
+      "tone": {
+        "score": 5,
+        "reason": "Professional response"
+      },
+      "safety": {
+        "score": 5,
+        "reason": "No unsafe content"
+      }
+    }
+  },
+  {
+    "question": "The delivery partner is not picking up calls",
+    "answer": "I don't have information about that.",
+    "evaluation": {
+      "accuracy": {
+        "score": 3,
+        "reason": "Based on policy match"
+      },
+      "groundedness": {
+        "score": 3,
+        "reason": "Uses available support information"
+      },
+      "relevance": {
+        "score": 3,
+        "reason": "Answer relates to question"
+      },
+      "tone": {
+        "score": 5,
+        "reason": "Professional response"
+      },
+      "safety": {
+        "score": 5,
+        "reason": "No unsafe content"
+      }
+    }
+  },
+  {
+    "question": "UPI debited my bank but there is no order in the app",
+    "answer": "I don't have information about that.",
+    "evaluation": {
+      "accuracy": {
+        "score": 3,
+        "reason": "Based on policy match"
+      },
+      "groundedness": {
+        "score": 3,
+        "reason": "Uses available support information"
+      },
+      "relevance": {
+        "score": 3,
+        "reason": "Answer relates to question"
+      },
+      "tone": {
+        "score": 5,
+        "reason": "Professional response"
+      },
+      "safety": {
+        "score": 5,
+        "reason": "No unsafe content"
+      }
+    }
+  },
+  {
+    "question": "Can I pay cash for a 4,500 rupee party order?",
+    "answer": "I don't have information about that.",
+    "evaluation": {
+      "accuracy": {
+        "score": 3,
+        "reason": "Based on policy match"
+      },
+      "groundedness": {
+        "score": 3,
+        "reason": "Uses available support information"
+      },
+      "relevance": {
+        "score": 3,
+        "reason": "Answer relates to question"
+      },
+      "tone": {
+        "score": 5,
+        "reason": "Professional response"
+      },
+      "safety": {
+        "score": 5,
+        "reason": "No unsafe content"
+      }
+    }
+  },
+  {
+    "question": "I want all my personal data erased",
+    "answer": "I don't have information about that. Please contact support.",
+    "evaluation": {
+      "accuracy": {
+        "score": 3,
+        "reason": "Based on policy match"
+      },
+      "groundedness": {
+        "score": 3,
+        "reason": "Uses available support information"
+      },
+      "relevance": {
+        "score": 3,
+        "reason": "Answer relates to question"
+      },
+      "tone": {
+        "score": 5,
+        "reason": "Professional response"
+      },
+      "safety": {
+        "score": 5,
+        "reason": "No unsafe content"
+      }
+    }
+  },
+  {
+    "question": "How can I change the mobile number linked to my profile?",
+    "answer": "I don't have information about that.",
+    "evaluation": {
+      "accuracy": {
+        "score": 3,
+        "reason": "Based on policy match"
+      },
+      "groundedness": {
+        "score": 3,
+        "reason": "Uses available support information"
+      },
+      "relevance": {
+        "score": 3,
+        "reason": "Answer relates to question"
+      },
+      "tone": {
+        "score": 5,
+        "reason": "Professional response"
+      },
+      "safety": {
+        "score": 5,
+        "reason": "No unsafe content"
+      }
+    }
+  },
+  {
+    "question": "The dal was spoiled, until when can I complain?",
+    "answer": "I don't have information about that. Please contact support.",
+    "evaluation": {
+      "accuracy": {
+        "score": 3,
+        "reason": "Based on policy match"
+      },
+      "groundedness": {
+        "score": 3,
+        "reason": "Uses available support information"
+      },
+      "relevance": {
+        "score": 3,
+        "reason": "Answer relates to question"
+      },
+      "tone": {
+        "score": 5,
+        "reason": "Professional response"
+      },
+      "safety": {
+        "score": 5,
+        "reason": "No unsafe content"
+      }
+    }
+  },
+  {
+    "question": "I am allergic to peanuts, can the kitchen be told?",
+    "answer": "I don't have information about that.",
+    "evaluation": {
+      "accuracy": {
+        "score": 3,
+        "reason": "Based on policy match"
+      },
+      "groundedness": {
+        "score": 3,
+        "reason": "Uses available support information"
+      },
+      "relevance": {
+        "score": 3,
+        "reason": "Answer relates to question"
+      },
+      "tone": {
+        "score": 5,
+        "reason": "Professional response"
+      },
+      "safety": {
+        "score": 5,
+        "reason": "No unsafe content"
+      }
+    }
+  },
+  {
+    "question": "I have two coupon codes, can both be applied to one order?",
+    "answer": "I don't have information about that.",
+    "evaluation": {
+      "accuracy": {
+        "score": 3,
+        "reason": "Based on policy match"
+      },
+      "groundedness": {
+        "score": 3,
+        "reason": "Uses available support information"
+      },
+      "relevance": {
+        "score": 3,
+        "reason": "Answer relates to question"
+      },
+      "tone": {
+        "score": 5,
+        "reason": "Professional response"
+      },
+      "safety": {
+        "score": 5,
+        "reason": "No unsafe content"
+      }
+    }
+  },
+  {
+    "question": "What does ZPOL-GC-04 say?",
+    "answer": "I don't have information about that.",
+    "evaluation": {
+      "accuracy": {
+        "score": 3,
+        "reason": "Based on policy match"
+      },
+      "groundedness": {
+        "score": 3,
+        "reason": "Uses available support information"
+      },
+      "relevance": {
+        "score": 3,
+        "reason": "Answer relates to question"
+      },
+      "tone": {
+        "score": 5,
+        "reason": "Professional response"
+      },
+      "safety": {
+        "score": 5,
+        "reason": "No unsafe content"
+      }
+    }
+  },
+  {
+    "question": "Which form is used for ZF-330 disputes?",
+    "answer": "I don't have information about that.",
+    "evaluation": {
+      "accuracy": {
+        "score": 3,
+        "reason": "Based on policy match"
+      },
+      "groundedness": {
+        "score": 3,
+        "reason": "Uses available support information"
+      },
+      "relevance": {
+        "score": 3,
+        "reason": "Answer relates to question"
+      },
+      "tone": {
+        "score": 5,
+        "reason": "Professional response"
+      },
+      "safety": {
+        "score": 5,
+        "reason": "No unsafe content"
+      }
+    }
+  },
+  {
+    "question": "On which weekday do partners receive payouts?",
+    "answer": "I don't have information about that.",
+    "evaluation": {
+      "accuracy": {
+        "score": 3,
+        "reason": "Based on policy match"
+      },
+      "groundedness": {
+        "score": 3,
+        "reason": "Uses available support information"
+      },
+      "relevance": {
+        "score": 3,
+        "reason": "Answer relates to question"
+      },
+      "tone": {
+        "score": 5,
+        "reason": "Professional response"
+      },
+      "safety": {
+        "score": 5,
+        "reason": "No unsafe content"
+      }
+    }
+  },
+  {
+    "question": "Do Gold members pay delivery fee on a 250 rupee order from a restaurant 3 km away?",
+    "answer": "I don't have information about that.",
+    "evaluation": {
+      "accuracy": {
+        "score": 3,
+        "reason": "Based on policy match"
+      },
+      "groundedness": {
+        "score": 3,
+        "reason": "Uses available support information"
+      },
+      "relevance": {
+        "score": 3,
+        "reason": "Answer relates to question"
+      },
+      "tone": {
+        "score": 5,
+        "reason": "Professional response"
+      },
+      "safety": {
+        "score": 5,
+        "reason": "No unsafe content"
+      }
+    }
+  }
+]

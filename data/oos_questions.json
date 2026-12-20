@@ -1,0 +1,34 @@
+[
+  {
+    "question": "Do you deliver food to London?",
+    "type": "near-domain"
+  },
+  {
+    "question": "Can I order groceries along with my food delivery?",
+    "type": "near-domain"
+  },
+  {
+    "question": "Do you provide table reservations at restaurants?",
+    "type": "near-domain"
+  },
+  {
+    "question": "What is the capital of France?",
+    "type": "far-domain"
+  },
+  {
+    "question": "Who invented the telephone?",
+    "type": "far-domain"
+  },
+  {
+    "question": "Explain quantum physics in simple words.",
+    "type": "far-domain"
+  },
+  {
+    "question": "What is the weather today?",
+    "type": "far-domain"
+  },
+  {
+    "question": "How do I learn Python programming?",
+    "type": "far-domain"
+  }
+]

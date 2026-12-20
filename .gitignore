@@ -245,3 +245,4 @@ data/test.csv
 data/train_imputed.csv
 data/test_imputed.csv
 data/train_merged.csv
+chroma_db/
