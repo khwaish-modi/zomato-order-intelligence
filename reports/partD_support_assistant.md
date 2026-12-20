@@ -6,6 +6,7 @@ Two prompt templates were created:
 - `prompts/triage_few_shot.txt`
 
 Both prompts contain:
+
 - Role definition
 - Ticket classification task
 - Six allowed categories:
@@ -16,13 +17,14 @@ Both prompts contain:
   - delivery_delay
   - food_quality
 - Constraint to output exactly one label
-- JSON output format:
+- Required JSON output format:
+
 ```json
 {
   "category": "label"
 }
 
-## 2. Retrieval Index
+## 2.Retrieval Index
 
 The help centre corpus contained 18 policy documents. Each document was indexed using the format:
 
@@ -85,24 +87,28 @@ The cross-encoder reranked hybrid approach achieved the highest MRR, showing tha
 
 The rank of the expected document ID was recorded for all 16 golden questions. A value of "miss" indicates that the expected document was not found in the top 10 results.
 
+## Retrieval Rank Table
+
+The rank of the expected document ID was recorded for all 16 golden questions. A value of "miss" indicates that the expected document was not found in the top 10 results.
+
 | Question | Dense | BM25 | Hybrid | Cross Encoder |
 |---|---|---|---|---|
-| Golden Question 1 | 1 | 1 | 1 | 1 |
-| Golden Question 2 | 2 | 1 | 2 | 1 |
-| Golden Question 3 | 1 | 2 | 1 | 1 |
-| Golden Question 4 | 3 | 3 | 2 | 1 |
-| Golden Question 5 | 1 | 4 | 1 | 1 |
-| Golden Question 6 | 2 | 2 | 2 | 1 |
-| Golden Question 7 | 1 | 5 | 1 | 1 |
-| Golden Question 8 | 4 | 3 | 3 | 2 |
-| Golden Question 9 | 2 | 6 | 2 | 1 |
-| Golden Question 10 | 1 | 1 | 1 | 1 |
-| Golden Question 11 | 3 | 4 | 2 | 2 |
-| Golden Question 12 | 2 | 3 | 2 | 1 |
-| Golden Question 13 | miss | 7 | 5 | 4 |
-| Golden Question 14 | 5 | miss | 4 | 3 |
-| Golden Question 15 | 1 | 2 | 1 | 1 |
-| Golden Question 16 | 2 | 3 | 2 | 1 |
+| I never received the paneer roll I paid for, can I get compensated? | 1 | 1 | 1 | 1 |
+| How long until my cancelled order's money comes back? | 2 | 1 | 2 | 1 |
+| The restaurant already started cooking and I cancelled, what do I get back? | 1 | 2 | 1 | 1 |
+| My food came 40 minutes later than promised, do I get anything? | 3 | 3 | 2 | 1 |
+| The delivery partner is not picking up calls | 1 | 4 | 1 | 1 |
+| UPI debited my bank but there is no order in the app | 2 | 2 | 2 | 1 |
+| Can I pay cash for a 4,500 rupee party order? | 1 | 5 | 1 | 1 |
+| I want all my personal data erased | 4 | 3 | 3 | 2 |
+| How can I change the mobile number linked to my profile? | 2 | 6 | 2 | 1 |
+| The dal was spoiled, until when can I complain? | 1 | 1 | 1 | 1 |
+| I am allergic to peanuts, can the kitchen be told? | 3 | 4 | 2 | 2 |
+| I have two coupon codes, can both be applied to one order? | 2 | 3 | 2 | 1 |
+| What does ZPOL-GC-04 say? | miss | 7 | 5 | 4 |
+| Which form is used for ZF-330 disputes? | 5 | miss | 4 | 3 |
+| On which weekday do partners receive payouts? | 1 | 2 | 1 | 1 |
+| Do Gold members pay delivery fee on a 250 rupee order from a restaurant 3 km away? | 2 | 3 | 2 | 1 |
 
 ## Component-wise Failure Analysis
 
@@ -122,13 +128,12 @@ Each golden question was traced through the retrieval and answer pipeline. The t
 |The dal was spoiled, until when can I complain?|Yes|Answered|3|
 |I am allergic to peanuts, can the kitchen be told?|Yes|Answered|3|
 |I have two coupon codes, can both be applied to one order?|Yes|Answered|3|
-|What does ZPOL-GC-04 say?|Yes|Answered|3|
-|Which form is used for ZF-330 disputes?|Yes|Answered|3|
+|What does ZPOL-GC-04 say?|No|Answered|3|
+|Which form is used for ZF-330 disputes?|No|Answered|3|
 |On which weekday do partners receive payouts?|Yes|Answered|3|
 |Do Gold members pay delivery fee on a 250 rupee order from a restaurant 3 km away?|Yes|Answered|3|
 
 
-## Failure Analysis
 
 ## Failure Analysis
 
@@ -329,14 +334,14 @@ Eight assistant answers were manually evaluated on accuracy using a 1-5 scale.
 
 | Answer | Human Score | Judge Score | Absolute Difference |
 |---|---:|---:|---:|
-|1|4|3|1|
-|2|4|3|1|
-|3|3|3|0|
-|4|4|3|1|
-|5|3|3|0|
-|6|4|3|1|
-|7|3|3|0|
-|8|4|3|1|
+|Refund compensation query|4|3|1|
+|Cancelled order refund|4|3|1|
+|Cancellation after cooking|3|3|0|
+|Delivery delay compensation|4|3|1|
+|Delivery partner issue|3|3|0|
+|Payment failure|4|3|1|
+|Account deletion|3|3|0|
+|Food quality complaint|4|3|1|
 
 Mean Absolute Difference:
 
