@@ -249,3 +249,4 @@ chroma_db/
 
 data/train_backup.csv
 structure.txt
+/logs/
